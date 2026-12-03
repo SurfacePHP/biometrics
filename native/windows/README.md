@@ -1,0 +1,1 @@
+Windows biometric authentication is not implemented. Windows Hello UserConsentVerifier can authenticate with a PIN, so it cannot satisfy this package's strong biometric authentication contract. Windows Biometric Framework is not universally available on Windows Hello devices and requires a dedicated device and interactive verification lifecycle.
