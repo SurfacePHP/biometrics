@@ -9,7 +9,8 @@
   <a href="#usage">Usage</a> ·
   <a href="src/Biometrics.php">PHP API</a> ·
   <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
-  <a href="LICENSE">MIT</a>
+  <a href="LICENSE">MIT</a> ·
+  <a href="#sponsors">Sponsors</a>
 </p>
 
 ## Installation
@@ -59,3 +60,7 @@ Run `composer test` after installing dependencies. Java sources compile against
 Android SDK 36 and the SurfacePHP Android `SurfacePlugin` interface.
 
 </details>
+
+## Sponsors
+
+**Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
