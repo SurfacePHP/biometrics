@@ -5,6 +5,10 @@
 <p align="center"><strong>Ask the system to verify the user before unlocking a private screen.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/biometrics"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/biometrics?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/Biometrics.php">PHP API</a> ·
