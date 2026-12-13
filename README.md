@@ -1,25 +1,40 @@
-# SurfacePHP Biometrics
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Biometrics" width="100%"></a>
+</p>
 
-Optional MIT-licensed Android biometric authentication plugin.
-Install with `composer require surfacephp/biometrics`.
+<p align="center"><strong>Ask the system to verify the user before unlocking a private screen.</strong></p>
+
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/Biometrics.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
+
+```sh
+composer require surfacephp/biometrics
+```
+
+Rebuild your app. [Platform support](https://github.com/SurfacePHP/surface/blob/main/docs/plugin-platforms.md)
+
+## Usage
+
+From an Unlock button, distinguish cancellation from a failed request:
 
 ```php
 use Surface\Biometrics\Biometrics;
 
-Biometrics::isAvailable()->then(function (bool $available): void {
-    // Enable or disable the biometric authentication control.
-});
-
-// Call in an authentication button's action.
-Biometrics::authenticate('Unlock')->then(
-    function (bool $authenticated): void {
-        // True means verified; false means the user cancelled.
-    },
-    function (Throwable $error): void {
-        // Handle lockout or other errors.
-    }
+Biometrics::authenticate('Unlock notes')->then(
+    fn (bool $ok) => print $ok ? 'Verified' : 'Cancelled',
+    fn (Throwable $error) => error_log($error->getMessage()),
 );
 ```
+
+<details>
+<summary>API notes and limitations</summary>
 
 Both methods return `Surface\NativeRequest`. Use `then()` in an app event loop,
 or `poll()` followed by `result()` once the request completes.
@@ -36,9 +51,11 @@ can be retried in the system prompt; cancellation resolves to `false`, while
 terminal failures, lockout and unavailable biometrics resolve as errors. Only one authentication can be
 pending. Pending requests do not survive app process death. No biometric data
 is collected or returned, and no cryptographic key operation or server identity
-verification is provided. Other platforms are unsupported.
+verification is provided.
 
-## Development
+### Development
 
 Run `composer test` after installing dependencies. Java sources compile against
 Android SDK 36 and the SurfacePHP Android `SurfacePlugin` interface.
+
+</details>
