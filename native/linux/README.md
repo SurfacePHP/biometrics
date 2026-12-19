@@ -1,3 +1,3 @@
-# Linux biometrics
+Desktop fingerprint only. Linux requires fprintd, D-Bus development headers, Zenity and an enrolled finger. Windows requires a reader allowing Windows Biometric Framework system pool access. Show a touch-reader prompt in your UI before authenticate. 30 second timeout. No PIN fallback. Sensor strength varies and is not certified by the plugin; do not rely on this as a hardware-backed security boundary.
 
-Unsupported: Linux lacks a portable strong-biometric-only authentication prompt for applications. `isAvailable` returns `false`; authentication rejects.
+Build with `cargo build --release --manifest-path native/linux/Cargo.toml`. Install the library in the SDK plugin cache for this target.
