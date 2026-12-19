@@ -3,22 +3,22 @@
 #include "abi.h"
 #include "requests.h"
 
-static NSDictionary *dispatch(NSString *operation, NSDictionary *payload) {
-    if (!NSThread.isMainThread) return failure(@"Biometrics requires the app main thread.");
-    if ([operation isEqualToString:@"poll"]) return poll_request(payload);
+static void start(NSString *operation, NSDictionary *payload, NSString *token) {
     LAContext *context = [[LAContext alloc] init];
-    if ([operation isEqualToString:@"isAvailable"])
-        return success(@([context canEvaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics error:NULL]));
-    if (![operation isEqualToString:@"authenticate"]) return failure(@"Unknown biometrics operation.");
+    if ([operation isEqualToString:@"isAvailable"]) {
+        finish_request(token, success(@([context canEvaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics error:NULL])));
+        return;
+    }
+    if (![operation isEqualToString:@"authenticate"]) { finish_request(token, failure(@"Unknown biometrics operation.")); return; }
     NSString *reason = text(payload, @"title");
-    if (!reason.length) return failure(@"Authentication requires a reason.");
+    if (!reason.length) { finish_request(token, failure(@"Authentication requires a reason.")); return; }
     static LAContext *activeContext;
-    if (activeContext) return failure(@"Biometric authentication is already in progress.");
+    if (activeContext) { finish_request(token, failure(@"Biometric authentication is already in progress.")); return; }
     NSError *error = nil;
-    if (![context canEvaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics error:&error])
-        return failure(@"Biometric authentication unavailable.");
-    NSString *token = begin_request();
-    if (!token) return failure(@"Too many uncollected biometric requests.");
+    if (![context canEvaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics error:&error]) {
+        finish_request(token, failure(@"Biometric authentication unavailable."));
+        return;
+    }
     activeContext = context;
     @try {
         [context evaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics localizedReason:reason
@@ -38,5 +38,8 @@ static NSDictionary *dispatch(NSString *operation, NSDictionary *payload) {
         activeContext = nil;
         finish_request(token, failure(@"Cannot start biometric authentication."));
     }
-    return success(@{@"request": token});
+}
+
+static NSDictionary *dispatch(NSString *operation, NSDictionary *payload) {
+    return submit(operation, payload, ^(NSString *token) { start(operation,payload,token); });
 }
