@@ -36,4 +36,12 @@ foreach ([Biometrics::isAvailable(), Biometrics::authenticate(), Biometrics::aut
     }
 }
 
+foreach (['', '  ', "test\0title"] as $invalid) {
+    try {
+        Biometrics::authenticate($invalid);
+        throw new LogicException('Invalid prompt title accepted');
+    } catch (InvalidArgumentException) {
+    }
+}
+
 echo "Biometrics API tests passed\n";

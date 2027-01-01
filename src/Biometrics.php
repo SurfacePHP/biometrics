@@ -18,6 +18,9 @@ final class Biometrics
     /** Request resolving to true after authentication, or false if cancelled. */
     public static function authenticate(string $title = 'Authenticate'): NativeRequest
     {
+        if (trim($title) === '' || str_contains($title, "\0")) {
+            throw new \InvalidArgumentException('Expected a nonempty biometric prompt title.');
+        }
         return Native::request('biometrics', 'authenticate', ['title' => $title]);
     }
 }
